@@ -3,33 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Richman Site Builder - Fixed Copy</title>
+    <title>Richman Builder | Mobile Edition</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
         
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #f8fafc;
-            color: #1e293b;
+            background-color: #f0f2f5;
             -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
         }
 
         .canvas-area {
             min-height: calc(100vh - 220px);
-            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-image: radial-gradient(#d1d5db 1px, transparent 1px);
             background-size: 20px 20px;
         }
 
         .active-element {
-            outline: 3px solid #3b82f6;
+            outline: 3px solid #2563eb;
             outline-offset: 4px;
-            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.2);
         }
 
         .bottom-sheet {
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             transform: translateY(100%);
         }
 
@@ -41,168 +41,183 @@
             display: none;
         }
 
-        #code-display {
-            font-family: 'Consolas', 'Monaco', monospace;
+        /* Generated Site Preview Container */
+        #code-preview-box {
+            font-family: 'Consolas', monospace;
             tab-size: 2;
         }
     </style>
 </head>
 <body class="pb-24 overflow-x-hidden">
 
-    <!-- Header -->
-    <header class="fixed top-0 left-0 w-full h-14 bg-white/90 backdrop-blur-sm border-b z-50 flex items-center justify-between px-4">
+    <!-- Navbar -->
+    <header class="fixed top-0 left-0 w-full h-16 bg-white/80 backdrop-blur-lg border-b border-slate-200 z-50 flex items-center justify-between px-5">
         <div class="flex items-center gap-2">
-            <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">R</div>
-            <span class="font-bold text-sm">Richman Builder</span>
+            <div class="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-200">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <span class="font-extrabold text-slate-800 tracking-tight">RICHMAN</span>
         </div>
         <div class="flex gap-2">
-            <button onclick="togglePreview()" id="preview-btn" class="bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase">
+            <button onclick="togglePreview()" id="preview-btn" class="bg-slate-100 text-slate-700 px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider">
                 <i class="fa-solid fa-eye mr-1"></i> Preview
             </button>
-            <button onclick="generateAndShowCode()" class="bg-blue-600 text-white px-3 py-1.5 rounded-full text-[10px] font-bold uppercase shadow-md">
-                <i class="fa-solid fa-code mr-1"></i> Kod Olish
+            <button onclick="exportSite()" class="bg-blue-600 text-white px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider shadow-md">
+                <i class="fa-solid fa-code mr-1"></i> Kod
             </button>
         </div>
     </header>
 
-    <!-- Main Views -->
-    <main class="mt-16 px-4">
+    <!-- Main Content -->
+    <main class="mt-20 px-4">
         
-        <!-- Templates -->
-        <section id="view-templates" class="block">
-            <h2 class="text-lg font-extrabold mb-4">Shablonlar (16+)</h2>
-            <div class="grid grid-cols-2 gap-3" id="template-grid">
-                <!-- JS orqali -->
+        <!-- Tab 1: Templates -->
+        <section id="view-templates">
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="text-xl font-bold text-slate-800">Shablonlar</h2>
+                <span class="text-[10px] bg-blue-100 text-blue-600 px-2.5 py-1 rounded-lg font-bold">16+ PREMIUM</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4" id="template-grid">
+                <!-- Templates loaded here -->
             </div>
         </section>
 
-        <!-- Creator -->
+        <!-- Tab 2: Creator -->
         <section id="view-creator" class="hidden">
-            <div id="canvas-container" class="bg-white rounded-[2rem] p-6 shadow-sm border border-slate-100 canvas-area relative overflow-hidden">
-                <div id="canvas-content" class="flex flex-col gap-4">
-                    <!-- Elementlar -->
+            <div id="canvas-container" class="bg-white rounded-[2.5rem] p-6 shadow-sm border border-slate-100 canvas-area relative">
+                <div id="canvas-elements" class="flex flex-col gap-4">
+                    <!-- Elements added here -->
                 </div>
-                <div id="empty-hint" class="absolute inset-0 flex flex-col items-center justify-center text-slate-300 pointer-events-none">
-                    <i class="fa-solid fa-cloud-arrow-up text-5xl mb-3 opacity-20"></i>
-                    <p class="text-xs font-medium uppercase tracking-wider">Element qo'shing</p>
+                <div id="empty-state" class="absolute inset-0 flex flex-col items-center justify-center text-slate-300 pointer-events-none p-10 text-center">
+                    <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-wand-magic-sparkles text-3xl opacity-20"></i>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-400">Pastki (+) tugmasi bilan elementlar qo'shing</p>
                 </div>
             </div>
         </section>
 
-        <!-- Code Export -->
-        <section id="view-code" class="hidden">
+        <!-- Tab 3: Code Export -->
+        <section id="view-export" class="hidden">
             <div class="flex items-center justify-between mb-4">
-                <h2 class="text-lg font-bold uppercase tracking-tight">Tayyor Kod</h2>
-                <button onclick="copyToClipboard()" id="copy-btn" class="text-[10px] bg-slate-900 text-white px-4 py-1.5 rounded-full font-bold">NUSXALASH</button>
+                <h2 class="text-xl font-bold">Sayt Kodi</h2>
+                <div class="flex gap-2">
+                    <button onclick="downloadAsFile()" class="text-[10px] bg-slate-200 text-slate-700 px-3 py-2 rounded-lg font-bold uppercase">Yuklab olish</button>
+                    <button onclick="copyCodeSecure()" id="copy-btn" class="text-[10px] bg-slate-900 text-white px-3 py-2 rounded-lg font-bold uppercase">Nusxalash</button>
+                </div>
             </div>
-            <div class="bg-slate-900 rounded-3xl p-5 overflow-hidden">
-                <pre id="code-display" class="text-blue-300 text-[9px] h-80 overflow-y-auto no-scrollbar"></pre>
+            <div class="bg-slate-900 rounded-[2rem] p-5 overflow-hidden">
+                <pre id="code-preview-box" class="text-blue-300 text-[10px] h-96 overflow-y-auto no-scrollbar pt-2"></pre>
             </div>
-            <p class="text-center text-[10px] text-slate-500 mt-4 px-6 italic">Ushbu kodni ko'chirib, .html fayl sifatida saqlang.</p>
+            <p class="text-[10px] text-slate-500 mt-4 text-center leading-relaxed">Nusxa oling va <b>index.html</b> nomi bilan saqlang.</p>
         </section>
 
     </main>
 
     <!-- FAB Add -->
-    <div id="fab" class="fixed bottom-24 right-6 hidden z-40">
-        <button onclick="toggleAddMenu()" class="w-14 h-14 bg-blue-600 text-white rounded-full shadow-2xl flex items-center justify-center text-2xl active:scale-90 transition-transform">
-            <i class="fa-solid fa-plus"></i>
+    <div id="fab-container" class="fixed bottom-28 right-6 hidden z-40">
+        <button onclick="showAddMenu()" class="w-15 h-15 w-[60px] h-[60px] bg-blue-600 text-white rounded-2xl shadow-2xl flex items-center justify-center text-2xl active:scale-90 transition-all rotate-45">
+            <i class="fa-solid fa-plus -rotate-45"></i>
         </button>
     </div>
 
-    <!-- Add Menu -->
-    <div id="add-menu" class="fixed inset-0 bg-black/40 backdrop-blur-sm hidden z-[60] flex items-end" onclick="toggleAddMenu()">
-        <div class="w-full bg-white rounded-t-[2.5rem] p-8 grid grid-cols-3 gap-6 animate-slide-up" onclick="event.stopPropagation()">
-            <button onclick="addElement('text')" class="flex flex-col items-center gap-2"><div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-xl"><i class="fa-solid fa-font"></i></div><span class="text-[10px] font-bold uppercase">Matn</span></button>
-            <button onclick="addElement('button')" class="flex flex-col items-center gap-2"><div class="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center text-xl"><i class="fa-solid fa-rectangle-ad"></i></div><span class="text-[10px] font-bold uppercase">Tugma</span></button>
-            <button onclick="addElement('social')" class="flex flex-col items-center gap-2"><div class="w-14 h-14 bg-rose-50 text-rose-600 rounded-2xl flex items-center justify-center text-xl"><i class="fa-solid fa-share-nodes"></i></div><span class="text-[10px] font-bold uppercase">Social</span></button>
-            <button onclick="addElement('image')" class="flex flex-col items-center gap-2"><div class="w-14 h-14 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center text-xl"><i class="fa-solid fa-image"></i></div><span class="text-[10px] font-bold uppercase">Rasm</span></button>
-            <button onclick="addElement('divider')" class="flex flex-col items-center gap-2"><div class="w-14 h-14 bg-slate-50 text-slate-600 rounded-2xl flex items-center justify-center text-xl"><i class="fa-solid fa-minus"></i></div><span class="text-[10px] font-bold uppercase">Chiziq</span></button>
+    <!-- Element Selector Menu -->
+    <div id="add-menu" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm hidden z-[60] flex items-end" onclick="hideAddMenu()">
+        <div class="w-full bg-white rounded-t-[3rem] p-10 grid grid-cols-3 gap-8 shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="addElement('text')" class="flex flex-col items-center gap-3"><div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-xl shadow-inner"><i class="fa-solid fa-font"></i></div><span class="text-[10px] font-bold uppercase tracking-widest">Matn</span></button>
+            <button onclick="addElement('button')" class="flex flex-col items-center gap-3"><div class="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center text-xl shadow-inner"><i class="fa-solid fa-link"></i></div><span class="text-[10px] font-bold uppercase tracking-widest">Tugma</span></button>
+            <button onclick="addElement('social')" class="flex flex-col items-center gap-3"><div class="w-16 h-16 bg-pink-50 text-pink-600 rounded-2xl flex items-center justify-center text-xl shadow-inner"><i class="fa-solid fa-share-nodes"></i></div><span class="text-[10px] font-bold uppercase tracking-widest">Social</span></button>
+            <button onclick="addElement('image')" class="flex flex-col items-center gap-3"><div class="w-16 h-16 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center text-xl shadow-inner"><i class="fa-solid fa-image"></i></div><span class="text-[10px] font-bold uppercase tracking-widest">Rasm</span></button>
+            <button onclick="addElement('divider')" class="flex flex-col items-center gap-3"><div class="w-16 h-16 bg-slate-100 text-slate-600 rounded-2xl flex items-center justify-center text-xl shadow-inner"><i class="fa-solid fa-minus"></i></div><span class="text-[10px] font-bold uppercase tracking-widest">Chiziq</span></button>
         </div>
     </div>
 
     <!-- Edit Sheet -->
-    <div id="edit-sheet" class="fixed bottom-0 left-0 w-full bg-white rounded-t-[2.5rem] z-[100] bottom-sheet h-[80vh] overflow-y-auto no-scrollbar shadow-2xl">
-        <div class="w-12 h-1 bg-slate-200 rounded-full mx-auto my-4"></div>
-        <div class="px-6 pb-24">
-            <div class="flex justify-between items-center mb-6">
-                <h3 class="font-extrabold text-lg uppercase tracking-tight">Tahrirlash</h3>
-                <button onclick="deleteActive()" class="text-red-500 font-bold text-xs"><i class="fa-solid fa-trash mr-1"></i> O'chirish</button>
+    <div id="edit-sheet" class="fixed bottom-0 left-0 w-full bg-white rounded-t-[3rem] z-[100] bottom-sheet h-[85vh] overflow-y-auto no-scrollbar shadow-2xl">
+        <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto my-5"></div>
+        <div class="px-8 pb-32">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="font-black text-2xl text-slate-800">Tahrirlash</h3>
+                <button onclick="removeElement()" class="bg-red-50 text-red-600 px-4 py-2 rounded-xl text-xs font-bold"><i class="fa-solid fa-trash mr-1"></i> O'chirish</button>
             </div>
 
-            <div class="space-y-6">
-                <div id="prop-content-box">
-                    <label class="text-[10px] font-bold text-slate-400 uppercase mb-2 block">Matn / Kontent</label>
-                    <input type="text" id="prop-content" oninput="applyChanges()" class="w-full bg-slate-100 border-none rounded-2xl p-4 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+            <div class="space-y-8">
+                <div id="field-content">
+                    <label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3 block">Asosiy Tarkib</label>
+                    <input type="text" id="prop-content" oninput="liveUpdate()" class="w-full bg-slate-100 border-none rounded-2xl p-4 text-sm font-medium outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
 
-                <div id="prop-image-upload" class="hidden">
-                    <label class="text-[10px] font-bold text-slate-400 uppercase mb-2 block">Galereyadan Yuklash</label>
-                    <input type="file" accept="image/*" onchange="handleImageUpload(event)" class="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-[10px] file:font-bold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
-                </div>
-
-                <div id="prop-link-box" class="hidden">
-                    <label class="text-[10px] font-bold text-slate-400 uppercase mb-2 block">Havola (URL)</label>
-                    <input type="text" id="prop-link" oninput="applyChanges()" placeholder="https://..." class="w-full bg-slate-100 border-none rounded-2xl p-4 text-sm outline-none">
-                </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="text-[10px] font-bold text-slate-400 uppercase mb-2 block">Matn Rangi</label>
-                        <input type="color" id="prop-color" oninput="applyChanges()" class="w-full h-12 rounded-xl bg-slate-100 p-1 border-none outline-none">
-                    </div>
-                    <div>
-                        <label class="text-[10px] font-bold text-slate-400 uppercase mb-2 block">Orqa Fon</label>
-                        <input type="color" id="prop-bg" oninput="applyChanges()" class="w-full h-12 rounded-xl bg-slate-100 p-1 border-none outline-none">
+                <div id="field-image-upload" class="hidden">
+                    <label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3 block">Rasm Yuklash</label>
+                    <div class="relative w-full h-32 bg-slate-100 rounded-2xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center">
+                        <i class="fa-solid fa-cloud-arrow-up text-2xl text-slate-300 mb-2"></i>
+                        <span class="text-[10px] text-slate-400 font-bold">GALEREYADAN TANLASH</span>
+                        <input type="file" accept="image/*" onchange="processImage(event)" class="absolute inset-0 opacity-0 cursor-pointer">
                     </div>
                 </div>
 
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-600">O'lcham</span>
-                    <input type="range" id="prop-size" min="10" max="100" oninput="applyChanges()" class="w-1/2 accent-blue-600">
+                <div id="field-link" class="hidden">
+                    <label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3 block">Link Manzili (URL)</label>
+                    <input type="text" id="prop-link" oninput="liveUpdate()" placeholder="https://t.me/richman2025" class="w-full bg-slate-100 border-none rounded-2xl p-4 text-sm font-medium outline-none">
                 </div>
 
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-600">Burchak (Radius)</span>
-                    <input type="range" id="prop-radius" min="0" max="50" oninput="applyChanges()" class="w-1/2 accent-blue-600">
+                <div class="grid grid-cols-2 gap-5">
+                    <div>
+                        <label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3 block">Matn Rangi</label>
+                        <input type="color" id="prop-color" oninput="liveUpdate()" class="w-full h-14 rounded-2xl bg-slate-100 p-1 border-none outline-none">
+                    </div>
+                    <div>
+                        <label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-3 block">Fon Rangi</label>
+                        <input type="color" id="prop-bg" oninput="liveUpdate()" class="w-full h-14 rounded-2xl bg-slate-100 p-1 border-none outline-none">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between bg-slate-50 p-4 rounded-2xl">
+                    <span class="text-xs font-bold text-slate-600">Element O'lchami</span>
+                    <input type="range" id="prop-size" min="10" max="100" oninput="liveUpdate()" class="w-1/2 accent-blue-600">
+                </div>
+
+                <div class="flex items-center justify-between bg-slate-50 p-4 rounded-2xl">
+                    <span class="text-xs font-bold text-slate-600">Burchak Radiusi</span>
+                    <input type="range" id="prop-radius" min="0" max="60" oninput="liveUpdate()" class="w-1/2 accent-blue-600">
                 </div>
 
                 <div>
-                    <label class="text-[10px] font-bold text-slate-400 uppercase mb-2 block">Joylashuv</label>
-                    <div class="grid grid-cols-3 gap-2 bg-slate-100 p-1 rounded-2xl">
-                        <button onclick="setAlign('left')" class="py-2 rounded-xl hover:bg-white transition text-slate-500"><i class="fa-solid fa-align-left"></i></button>
-                        <button onclick="setAlign('center')" class="py-2 rounded-xl hover:bg-white transition text-slate-500"><i class="fa-solid fa-align-center"></i></button>
-                        <button onclick="setAlign('right')" class="py-2 rounded-xl hover:bg-white transition text-slate-500"><i class="fa-solid fa-align-right"></i></button>
+                    <label class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-4 block">Tekislash (Alignment)</label>
+                    <div class="grid grid-cols-3 gap-3 bg-slate-100 p-1.5 rounded-2xl">
+                        <button onclick="alignEl('left')" class="py-3 rounded-xl hover:bg-white text-slate-400 hover:text-blue-600 transition shadow-sm"><i class="fa-solid fa-align-left"></i></button>
+                        <button onclick="alignEl('center')" class="py-3 rounded-xl hover:bg-white text-slate-400 hover:text-blue-600 transition shadow-sm"><i class="fa-solid fa-align-center"></i></button>
+                        <button onclick="alignEl('right')" class="py-3 rounded-xl hover:bg-white text-slate-400 hover:text-blue-600 transition shadow-sm"><i class="fa-solid fa-align-right"></i></button>
                     </div>
                 </div>
 
-                <button onclick="closeSheet()" class="w-full bg-slate-900 text-white py-4 rounded-2xl font-bold uppercase tracking-widest text-xs shadow-lg active:scale-95 transition-transform">Saqlash</button>
+                <button onclick="closeEditor()" class="w-full bg-blue-600 text-white py-5 rounded-[1.5rem] font-bold uppercase tracking-[0.2em] text-xs shadow-xl shadow-blue-100 active:scale-95 transition-all">Tayyor</button>
             </div>
         </div>
     </div>
 
-    <!-- Bottom Navigation -->
-    <nav class="fixed bottom-0 left-0 w-full bg-white border-t flex items-center justify-around py-3 px-2 z-50">
-        <button onclick="switchTab('templates')" id="tab-templates" class="flex flex-col items-center gap-1 text-blue-600">
-            <i class="fa-solid fa-layer-group text-lg"></i>
-            <span class="text-[9px] font-bold uppercase">Shablon</span>
+    <!-- Bottom Nav -->
+    <nav class="fixed bottom-0 left-0 w-full bg-white/90 backdrop-blur-md border-t border-slate-100 flex items-center justify-around py-4 px-3 z-50">
+        <button onclick="switchTab('templates')" id="tab-templates" class="flex flex-col items-center gap-1.5 text-blue-600 transition-all scale-110">
+            <i class="fa-solid fa-layer-group text-xl"></i>
+            <span class="text-[10px] font-bold uppercase">Shablon</span>
         </button>
-        <button onclick="switchTab('creator')" id="tab-creator" class="flex flex-col items-center gap-1 text-slate-400">
-            <i class="fa-solid fa-palette text-lg"></i>
-            <span class="text-[9px] font-bold uppercase">Creator</span>
+        <button onclick="switchTab('creator')" id="tab-creator" class="flex flex-col items-center gap-1.5 text-slate-400 transition-all">
+            <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+            <span class="text-[10px] font-bold uppercase">Creator</span>
         </button>
-        <div class="h-6 w-px bg-slate-100 mx-1"></div>
-        <a href="https://t.me/richman2025" target="_blank" class="flex flex-col items-center gap-1 text-slate-400">
-            <i class="fa-brands fa-telegram text-lg"></i>
-            <span class="text-[9px] font-bold uppercase">Admin</span>
+        <div class="h-8 w-px bg-slate-100 mx-2"></div>
+        <a href="https://t.me/richman2025" target="_blank" class="flex flex-col items-center gap-1.5 text-slate-400">
+            <i class="fa-brands fa-telegram text-xl"></i>
+            <span class="text-[10px] font-bold uppercase">Admin</span>
         </a>
     </nav>
 
-    <!-- Contacts Bar -->
-    <div id="footer-links" class="fixed bottom-14 left-0 w-full bg-slate-900 text-white py-2 z-40 flex justify-center gap-4 text-[8px] uppercase font-bold tracking-[0.2em] opacity-90">
-        <a href="https://t.me/oripovplaychat" target="_blank" class="text-blue-400">Guruh</a>
-        <a href="https://t.me/premiumbozor2025" target="_blank" class="text-blue-400">Kanal</a>
-        <span class="text-slate-500">@richman2025</span>
+    <!-- Credits Bar -->
+    <div id="credits-bar" class="fixed bottom-20 left-0 w-full bg-slate-900 text-white py-2.5 px-4 z-40 flex justify-center gap-5 text-[9px] font-bold uppercase tracking-[0.15em] opacity-95 shadow-lg">
+        <a href="https://t.me/oripovplaychat" target="_blank" class="text-blue-400 hover:text-white">Guruh</a>
+        <a href="https://t.me/premiumbozor2025" target="_blank" class="text-blue-400 hover:text-white">Kanal</a>
+        <span class="text-slate-500">@RICHMAN2025</span>
     </div>
 
     <script>
@@ -210,121 +225,149 @@
         let activeId = null;
         let isPreview = false;
 
-        const templateList = [
-            { id: 1, name: "Modern Bio", color: "#3b82f6" },
-            { id: 2, name: "Night Life", color: "#0f172a" },
-            { id: 3, name: "Soft Nature", color: "#10b981" },
-            { id: 4, name: "Rose Petal", color: "#f43f5e" },
-            { id: 5, name: "Orange Sun", color: "#f97316" },
-            { id: 6, name: "Luxury Gold", color: "#ca8a04" },
-            { id: 7, name: "Cyber Tech", color: "#8b5cf6" },
-            { id: 8, name: "Oceanic", color: "#06b6d4" },
-            { id: 9, name: "Classic Gray", color: "#64748b" },
-            { id: 10, name: "Pink Candy", color: "#ec4899" },
-            { id: 11, name: "Dark Dev", color: "#1e293b" },
-            { id: 12, name: "Sky Blue", color: "#0ea5e9" },
-            { id: 13, name: "Minty", color: "#2dd4bf" },
-            { id: 14, name: "Crimson", color: "#be123c" },
-            { id: 15, name: "Deep Wood", color: "#451a03" },
-            { id: 16, name: "Pure White", color: "#000000" }
+        const templatesData = [
+            { id: 1, name: "Minimalist Bio", color: "#2563eb" },
+            { id: 2, name: "Dark Portfolio", color: "#0f172a" },
+            { id: 3, name: "Modern Green", color: "#10b981" },
+            { id: 4, name: "Luxury Gold", color: "#ca8a04" },
+            { id: 5, name: "Cyber Neon", color: "#d946ef" },
+            { id: 6, name: "Clean White", color: "#000000" },
+            { id: 7, name: "Developer", color: "#6366f1" },
+            { id: 8, name: "Photography", color: "#111827" },
+            { id: 9, name: "Rose Garden", color: "#f43f5e" },
+            { id: 10, name: "Sky Blue", color: "#0ea5e9" },
+            { id: 11, name: "Art Studio", color: "#8b5cf6" },
+            { id: 12, name: "Coffee Shop", color: "#78350f" },
+            { id: 13, name: "Nature Bio", color: "#166534" },
+            { id: 14, name: "Vibrant Orange", color: "#f97316" },
+            { id: 15, name: "Midnight Red", color: "#991b1b" },
+            { id: 16, name: "Soft Gray", color: "#475569" }
         ];
 
         function init() {
             const grid = document.getElementById('template-grid');
-            grid.innerHTML = templateList.map(t => `
-                <div onclick="loadTemplate(${t.id})" class="bg-white p-3 rounded-3xl border border-slate-100 shadow-sm active:scale-95 transition-all">
-                    <div class="h-24 rounded-2xl mb-2 flex items-center justify-center text-white" style="background: ${t.color}">
-                        <i class="fa-solid fa-wand-magic text-3xl opacity-40"></i>
+            grid.innerHTML = templatesData.map(t => `
+                <div onclick="applyTemplate(${t.id})" class="bg-white p-4 rounded-[2rem] border border-slate-100 shadow-sm active:scale-95 transition-all duration-300">
+                    <div class="h-28 rounded-2xl mb-3 flex items-center justify-center text-white shadow-inner" style="background: ${t.color}">
+                        <i class="fa-solid fa-palette text-3xl opacity-30"></i>
                     </div>
-                    <p class="text-[10px] font-extrabold text-slate-700 text-center uppercase">${t.name}</p>
+                    <p class="text-[11px] font-black text-slate-800 text-center uppercase tracking-tight">${t.name}</p>
                 </div>
             `).join('');
         }
 
         function switchTab(tab) {
-            ['templates', 'creator', 'code'].forEach(id => {
+            ['templates', 'creator', 'export'].forEach(id => {
                 const view = document.getElementById('view-' + id);
                 if(view) view.classList.add('hidden');
                 const t = document.getElementById('tab-' + id);
-                if(t) t.classList.replace('text-blue-600', 'text-slate-400');
+                if(t) {
+                    t.classList.remove('text-blue-600', 'scale-110');
+                    t.classList.add('text-slate-400');
+                }
             });
             document.getElementById('view-' + tab).classList.remove('hidden');
             const activeTab = document.getElementById('tab-' + tab);
-            if(activeTab) activeTab.classList.replace('text-slate-400', 'text-blue-600');
-            document.getElementById('fab').classList.toggle('hidden', tab !== 'creator');
+            if(activeTab) {
+                activeTab.classList.remove('text-slate-400');
+                activeTab.classList.add('text-blue-600', 'scale-110');
+            }
+            document.getElementById('fab-container').classList.toggle('hidden', tab !== 'creator');
         }
 
-        function toggleAddMenu() { document.getElementById('add-menu').classList.toggle('hidden'); }
+        function showAddMenu() { document.getElementById('add-menu').classList.remove('hidden'); }
+        function hideAddMenu() { document.getElementById('add-menu').classList.add('hidden'); }
 
         function addElement(type) {
             const id = Date.now();
             let el = {
                 id, type,
-                content: type === 'text' ? 'Mening Ismim' : (type === 'social' ? 'Telegram' : 'Tugma'),
+                content: type === 'text' ? 'Mening Ismim' : (type === 'social' ? 'Telegram' : 'Bog\'lanish'),
                 link: '',
                 styles: {
                     color: type === 'text' ? '#1e293b' : '#ffffff',
                     bg: (type === 'button' || type === 'social') ? '#2563eb' : 'transparent',
-                    size: type === 'text' ? 24 : 16,
-                    radius: 16,
+                    size: type === 'text' ? 26 : 16,
+                    radius: 20,
                     align: 'center'
                 }
             };
             if(type === 'image') el.content = 'https://picsum.photos/400';
             if(type === 'divider') { el.styles.bg = '#e2e8f0'; el.styles.size = 2; }
+            
             elements.push(el);
-            renderCanvas();
-            toggleAddMenu();
-            selectElement(id);
+            refreshCanvas();
+            hideAddMenu();
+            openEditor(id);
         }
 
-        function handleImageUpload(e) {
+        function processImage(e) {
             const file = e.target.files[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = function(event) {
                 const el = elements.find(item => item.id === activeId);
-                if (el) { el.content = event.target.result; renderCanvas(); }
+                if (el) { el.content = event.target.result; refreshCanvas(); }
             };
             reader.readAsDataURL(file);
         }
 
-        function renderCanvas() {
-            const container = document.getElementById('canvas-content');
-            document.getElementById('empty-hint').style.display = elements.length ? 'none' : 'flex';
+        function refreshCanvas() {
+            const container = document.getElementById('canvas-elements');
+            document.getElementById('empty-state').style.display = elements.length ? 'none' : 'flex';
+            
             container.innerHTML = elements.map(el => {
-                const isActive = activeId === el.id ? 'active-element' : '';
-                const style = `color:${el.styles.color};background-color:${el.styles.bg};font-size:${el.styles.size}px;border-radius:${el.styles.radius}px;text-align:${el.styles.align};padding:${el.type === 'divider' ? '0' : '16px'};width:100%;display:block;${el.type === 'divider' ? `height:${el.styles.size}px;margin:10px 0;` : ''}text-decoration:none;border:none;`;
+                const activeCls = activeId === el.id ? 'active-element' : '';
+                const style = `
+                    color: ${el.styles.color};
+                    background-color: ${el.styles.bg};
+                    font-size: ${el.styles.size}px;
+                    border-radius: ${el.styles.radius}px;
+                    text-align: ${el.styles.align};
+                    padding: ${el.type === 'divider' ? '0' : '18px'};
+                    width: 100%;
+                    display: block;
+                    ${el.type === 'divider' ? `height: ${el.styles.size}px; margin: 15px 0;` : ''}
+                    font-weight: 600;
+                    box-sizing: border-box;
+                `;
+
                 let inner = el.content;
                 if(el.type === 'social') {
                     const low = el.content.toLowerCase();
                     const icon = low.includes('insta') ? 'fa-instagram' : low.includes('tele') ? 'fa-telegram' : 'fa-link';
                     inner = `<i class="fa-brands ${icon} mr-2"></i> ${el.content}`;
                 }
-                if(el.type === 'image') inner = `<img src="${el.content}" class="w-full h-auto mx-auto" style="border-radius: ${el.styles.radius}px">`;
-                const html = `<div onclick="selectElement(${el.id})" class="canvas-element ${isActive}" style="${style}">${inner}</div>`;
-                return (isPreview && el.link) ? `<a href="${el.link}" target="_blank">${html}</a>` : html;
+                if(el.type === 'image') {
+                    inner = `<img src="${el.content}" class="w-full h-auto mx-auto shadow-sm" style="border-radius: ${el.styles.radius}px">`;
+                }
+
+                const output = `<div onclick="openEditor(${el.id})" class="canvas-element ${activeCls}" style="${style}">${inner}</div>`;
+                return (isPreview && el.link) ? `<a href="${el.link}" target="_blank" style="text-decoration:none;">${output}</a>` : output;
             }).join('');
         }
 
-        function selectElement(id) {
+        function openEditor(id) {
             if(isPreview) return;
             activeId = id;
             const el = elements.find(e => e.id === id);
-            document.getElementById('prop-content').value = el.type === 'image' && el.content.startsWith('data:') ? 'Yuklangan Rasm' : el.content;
-            document.getElementById('prop-link').value = el.link;
+            
+            document.getElementById('prop-content').value = el.type === 'image' && el.content.startsWith('data:') ? 'Shaxsiy Rasm' : el.content;
+            document.getElementById('prop-link').value = el.link || '';
             document.getElementById('prop-color').value = el.styles.color;
             document.getElementById('prop-bg').value = el.styles.bg === 'transparent' ? '#ffffff' : el.styles.bg;
             document.getElementById('prop-size').value = el.styles.size;
             document.getElementById('prop-radius').value = el.styles.radius;
-            document.getElementById('prop-link-box').style.display = (el.type === 'button' || el.type === 'social') ? 'block' : 'none';
-            document.getElementById('prop-image-upload').style.display = (el.type === 'image') ? 'block' : 'none';
-            document.getElementById('prop-content-box').style.display = (el.type === 'image') ? 'none' : 'block';
+            
+            document.getElementById('field-link').style.display = (el.type === 'button' || el.type === 'social') ? 'block' : 'none';
+            document.getElementById('field-image-upload').style.display = (el.type === 'image') ? 'block' : 'none';
+            document.getElementById('field-content').style.display = (el.type === 'image') ? 'none' : 'block';
+
             document.getElementById('edit-sheet').classList.add('open');
-            renderCanvas();
+            refreshCanvas();
         }
 
-        function applyChanges() {
+        function liveUpdate() {
             const el = elements.find(e => e.id === activeId);
             if(!el) return;
             if(el.type !== 'image') el.content = document.getElementById('prop-content').value;
@@ -333,24 +376,24 @@
             el.styles.bg = document.getElementById('prop-bg').value;
             el.styles.size = parseInt(document.getElementById('prop-size').value);
             el.styles.radius = parseInt(document.getElementById('prop-radius').value);
-            renderCanvas();
+            refreshCanvas();
         }
 
-        function setAlign(val) {
+        function alignEl(val) {
             const el = elements.find(e => e.id === activeId);
-            if(el) { el.styles.align = val; renderCanvas(); }
+            if(el) { el.styles.align = val; refreshCanvas(); }
         }
 
-        function deleteActive() {
+        function removeElement() {
             elements = elements.filter(e => e.id !== activeId);
-            closeSheet();
-            renderCanvas();
+            closeEditor();
+            refreshCanvas();
         }
 
-        function closeSheet() {
+        function closeEditor() {
             document.getElementById('edit-sheet').classList.remove('open');
             activeId = null;
-            renderCanvas();
+            refreshCanvas();
         }
 
         function togglePreview() {
@@ -359,74 +402,85 @@
             btn.innerHTML = isPreview ? '<i class="fa-solid fa-pen mr-1"></i> Edit' : '<i class="fa-solid fa-eye mr-1"></i> Preview';
             btn.classList.toggle('bg-red-100', isPreview);
             btn.classList.toggle('text-red-600', isPreview);
-            renderCanvas();
+            refreshCanvas();
         }
 
-        function generateAndShowCode() {
-            switchTab('code');
-            const codeBox = document.getElementById('code-display');
+        function exportSite() {
+            switchTab('export');
+            const box = document.getElementById('code-preview-box');
+            
             const htmlElements = elements.map(el => {
-                const s = `color:${el.styles.color};background-color:${el.styles.bg};font-size:${el.styles.size}px;border-radius:${el.styles.radius}px;text-align:${el.styles.align};padding:18px;width:100%;display:block;margin-bottom:15px;text-decoration:none;box-sizing:border-box;`;
-                if(el.type === 'divider') return `<div style="height:${el.styles.size}px;background-color:${el.styles.bg};margin:20px 0;width:100%;"></div>`;
-                if(el.type === 'image') return `<img src="${el.content}" style="width:100%;border-radius:${el.styles.radius}px;margin-bottom:15px;display:block;">`;
+                const s = `color:${el.styles.color};background-color:${el.styles.bg};font-size:${el.styles.size}px;border-radius:${el.styles.radius}px;text-align:${el.styles.align};padding:20px;width:100%;display:block;margin-bottom:16px;text-decoration:none;box-sizing:border-box;font-family:sans-serif;font-weight:600;`;
+                if(el.type === 'divider') return `<div style="height:${el.styles.size}px;background-color:${el.styles.bg};margin:25px 0;width:100%;"></div>`;
+                if(el.type === 'image') return `<img src="${el.content}" style="width:100%;border-radius:${el.styles.radius}px;margin-bottom:16px;display:block;">`;
                 return el.link ? `<a href="${el.link}" target="_blank" style="${s}">${el.content}</a>` : `<div style="${s}">${el.content}</div>`;
             }).join('\n    ');
 
-            codeBox.textContent = `<!DOCTYPE html>
+            box.textContent = `<!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mening Saytim</title>
+  <title>Mening Portfolio Saytim</title>
   <style>
-    body { font-family: sans-serif; background-color: #f8fafc; display: flex; justify-content: center; padding: 20px; margin: 0; }
-    .page-wrapper { width: 100%; max-width: 480px; background: #ffffff; padding: 40px 20px; border-radius: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.05); text-align: center; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #f1f5f9; display: flex; justify-content: center; padding: 25px; margin: 0; }
+    .page-card { width: 100%; max-width: 480px; background: #ffffff; padding: 45px 25px; border-radius: 45px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.1); text-align: center; }
   </style>
 </head>
 <body>
-  <div class="page-wrapper">
+  <div class="page-card">
     ${htmlElements}
-    <div style="margin-top:50px; font-size:9px; color:#cbd5e1; font-weight:bold; letter-spacing:2px;">RICHMAN BUILDER</div>
+    <div style="margin-top:55px; font-size:10px; color:#94a3b8; font-weight:800; letter-spacing:3px; text-transform:uppercase;">Richman Builder</div>
   </div>
 </body>
 </html>`;
         }
 
-        function copyToClipboard() {
-            const text = document.getElementById('code-display').textContent;
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            textarea.style.position = 'fixed';
-            textarea.style.left = '-9999px';
-            document.body.appendChild(textarea);
-            textarea.select();
+        function copyCodeSecure() {
+            const text = document.getElementById('code-preview-box').textContent;
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.left = '-9999px';
+            document.body.appendChild(temp);
+            temp.select();
             
             try {
                 document.execCommand('copy');
                 const btn = document.getElementById('copy-btn');
-                const oldText = btn.textContent;
                 btn.textContent = "NUSXALANDI!";
                 btn.classList.replace('bg-slate-900', 'bg-green-600');
                 setTimeout(() => {
-                    btn.textContent = oldText;
+                    btn.textContent = "NUSXALASH";
                     btn.classList.replace('bg-green-600', 'bg-slate-900');
                 }, 2000);
             } catch (err) {
-                console.error('Nusxalashda xatolik:', err);
-                alert("Nusxalashda xatolik yuz berdi. Iltimos, kodni qo'lda tanlab nusxalang.");
+                alert("Nusxalashda xato yuz berdi. Kodni qo'lda tanlab nusxalang.");
             }
-            document.body.removeChild(textarea);
+            document.body.removeChild(temp);
         }
 
-        function loadTemplate(id) {
-            const t = templateList.find(x => x.id === id);
+        function downloadAsFile() {
+            const text = document.getElementById('code-preview-box').textContent;
+            const blob = new Blob([text], { type: 'text/html' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        function applyTemplate(id) {
+            const t = templatesData.find(x => x.id === id);
             elements = [
                 { id: 1, type: 'image', content: 'https://picsum.photos/400?random=' + id, link: '', styles: { color: '', bg: 'transparent', size: 0, radius: 100, align: 'center' } },
-                { id: 2, type: 'text', content: t.name, link: '', styles: { color: t.color, bg: 'transparent', size: 32, radius: 0, align: 'center' } },
-                { id: 4, type: 'social', content: 'Telegram', link: 'https://t.me/richman2025', styles: { color: '#ffffff', bg: t.color, size: 16, radius: 30, align: 'center' } }
+                { id: 2, type: 'text', content: t.name, link: '', styles: { color: t.color, bg: 'transparent', size: 34, radius: 0, align: 'center' } },
+                { id: 3, type: 'divider', content: '', link: '', styles: { color: '', bg: t.color, size: 4, radius: 10, align: 'center' } },
+                { id: 4, type: 'social', content: 'Telegram', link: 'https://t.me/richman2025', styles: { color: '#ffffff', bg: t.color, size: 16, radius: 25, align: 'center' } }
             ];
             switchTab('creator');
-            renderCanvas();
+            refreshCanvas();
         }
 
         window.onload = init;
